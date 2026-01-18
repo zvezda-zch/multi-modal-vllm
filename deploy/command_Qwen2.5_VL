@@ -1,0 +1,28 @@
+#uvicorn main:app --reload --host 0.0.0.0 --port 18901
+#python main.py --address 0.0.0.0:18901
+
+#@app.on_event("startup")
+#async def startup_event():
+#    #init_logger()
+#    await init_llm_engine()
+#    logger.info("Application started. Ready to receive requests.")
+#
+#@app.on_event("shutdown")
+#async def shutdown_event():
+#    global engine_client
+#    if engine_client:
+#        logger.info("Shutting down llm engine...")
+#        engine_client = None
+#    logger.info("Application shutdown done.")
+
+
+python main.py --address 0.0.0.0:18901 \
+--model /data/model/Qwen2.5-VL-32B-Instruct/ \
+--served-model-name Qwen2.5-VL-32B-Instruct \
+--trust-remote-code \
+--enforce-eager \
+--max-model-len 16384 \
+--gpu-memory-utilization 0.95 \
+--tensor-parallel-size 4 \
+--disable-log-requests \
+--disable-log-stats \
